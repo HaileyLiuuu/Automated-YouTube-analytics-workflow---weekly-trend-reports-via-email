@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube AI/Automation Trends - February 7, 2026</title>
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=telma@600&f[]=switzer@400,500,600&display=swap">
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES (THEME)
+           Warm Editorial Style - Easy to modify
+           =========================================== */
+        :root {
+            --bg-primary: #faf8f5;
+            --bg-secondary: #f0ede6;
+            --text-primary: #2d2520;
+            --text-secondary: #7a6f65;
+            --accent: #d97757;
+            --accent-light: #f4a582;
+            --accent-dark: #c4643f;
+            --font-display: 'Telma', serif;
+            --font-body: 'Switzer', sans-serif;
+            --slide-padding: clamp(2rem, 5vw, 4rem);
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-normal: 0.8s;
+        }
+
+        /* ===========================================
+           BASE STYLES
+           =========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===========================================
+           SLIDE CONTAINER
+           Each section is one slide
+           =========================================== */
+        .slide {
+            min-height: 100vh;
+            padding: var(--slide-padding);
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Warm gradient overlay (varies per slide) */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(217, 119, 87, 0.06) 100%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible::before {
+            opacity: 1;
+        }
+
+        /* Paper texture overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+            pointer-events: none;
+            mix-blend-mode: multiply;
+            z-index: 999;
+        }
+
+        /* ===========================================
+           TYPOGRAPHY
+           =========================================== */
+        .label {
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+            font-weight: 500;
+        }
+
+        h1, h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            line-height: 1;
+            color: var(--text-primary);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 2rem;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            max-width: 600px;
+        }
+
+        .body-text {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        /* ===========================================
+           DECORATIVE ELEMENTS
+           =========================================== */
+        .decorative-line {
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            margin: 2rem 0;
+        }
+
+        .decorative-number {
+            position: absolute;
+            top: var(--slide-padding);
+            right: var(--slide-padding);
+            font-family: var(--font-display);
+            font-size: 8rem;
+            font-weight: 600;
+            color: var(--bg-secondary);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        /* ===========================================
+           STAT CARDS & METRICS
+           =========================================== */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            max-width: 900px;
+        }
+
+        .stat-card {
+            padding: 2rem;
+            background: rgba(217, 119, 87, 0.04);
+            border: 1px solid rgba(217, 119, 87, 0.15);
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--accent);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* ===========================================
+           TABLES
+           =========================================== */
+        .video-table {
+            width: 100%;
+            max-width: 1200px;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 2rem 0;
+        }
+
+        .video-table thead {
+            background: rgba(217, 119, 87, 0.08);
+        }
+
+        .video-table th {
+            padding: 1rem;
+            text-align: left;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-dark);
+            font-weight: 600;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .video-table td {
+            padding: 1.25rem 1rem;
+            border-bottom: 1px solid rgba(45, 37, 32, 0.08);
+            font-size: 0.9375rem;
+        }
+
+        .video-table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        .video-table tbody tr:hover {
+            background: rgba(217, 119, 87, 0.03);
+        }
+
+        .video-title {
+            color: var(--text-primary);
+            font-weight: 500;
+            max-width: 400px;
+        }
+
+        .channel-name {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .metric-cell {
+            font-family: var(--font-display);
+            color: var(--accent-dark);
+            font-weight: 600;
+        }
+
+        /* ===========================================
+           KEYWORD CLOUD
+           =========================================== */
+        .keyword-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+            max-width: 900px;
+        }
+
+        .keyword {
+            padding: 0.75rem 1.5rem;
+            background: rgba(217, 119, 87, 0.06);
+            border: 1px solid rgba(217, 119, 87, 0.2);
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s var(--ease-out-expo);
+        }
+
+        .keyword:hover {
+            background: rgba(217, 119, 87, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .keyword-large {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .keyword-medium {
+            font-size: 1.125rem;
+            color: var(--accent-dark);
+        }
+
+        .keyword-small {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+        }
+
+        /* ===========================================
+           INSIGHTS LIST
+           =========================================== */
+        .insight-list {
+            list-style: none;
+            margin: 2rem 0;
+            max-width: 800px;
+        }
+
+        .insight-list li {
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            background: rgba(217, 119, 87, 0.03);
+            border-left: 3px solid var(--accent);
+            font-size: 1.0625rem;
+            line-height: 1.7;
+        }
+
+        .insight-list strong {
+            color: var(--accent-dark);
+            font-weight: 600;
+        }
+
+        /* ===========================================
+           RECOMMENDATIONS
+           =========================================== */
+        .recommendation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+            max-width: 1200px;
+        }
+
+        .recommendation-card {
+            padding: 2rem;
+            background: rgba(217, 119, 87, 0.04);
+            border: 1px solid rgba(217, 119, 87, 0.15);
+            border-radius: 12px;
+            transition: all 0.3s var(--ease-out-expo);
+        }
+
+        .recommendation-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(217, 119, 87, 0.15);
+        }
+
+        .recommendation-number {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .recommendation-text {
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        /* ===========================================
+           NAVIGATION
+           =========================================== */
+        .nav-dots {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 1000;
+        }
+
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(217, 119, 87, 0.3);
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-expo);
+        }
+
+        .nav-dot.active {
+            background: var(--accent);
+            transform: scale(1.3);
+        }
+
+        .nav-dot:hover {
+            background: var(--accent-light);
+            transform: scale(1.2);
+        }
+
+        .keyboard-hint {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-align: center;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            z-index: 1000;
+            padding: 0.75rem 1.5rem;
+            background: rgba(250, 248, 245, 0.9);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* ===========================================
+           ANIMATIONS
+           Trigger via .visible class (added by JS)
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity var(--duration-normal) var(--ease-out-expo),
+                        transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Stagger children */
+        .reveal:nth-child(1) { transition-delay: 0.1s; }
+        .reveal:nth-child(2) { transition-delay: 0.2s; }
+        .reveal:nth-child(3) { transition-delay: 0.3s; }
+        .reveal:nth-child(4) { transition-delay: 0.4s; }
+        .reveal:nth-child(5) { transition-delay: 0.5s; }
+
+        .reveal-fade {
+            opacity: 0;
+            transition: opacity var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal-fade {
+            opacity: 1;
+        }
+
+        /* Table rows animate in sequence */
+        .video-table tbody tr {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s var(--ease-out-expo),
+                        transform 0.5s var(--ease-out-expo);
+        }
+
+        .slide.visible .video-table tbody tr {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide.visible .video-table tbody tr:nth-child(1) { transition-delay: 0.1s; }
+        .slide.visible .video-table tbody tr:nth-child(2) { transition-delay: 0.2s; }
+        .slide.visible .video-table tbody tr:nth-child(3) { transition-delay: 0.3s; }
+        .slide.visible .video-table tbody tr:nth-child(4) { transition-delay: 0.4s; }
+        .slide.visible .video-table tbody tr:nth-child(5) { transition-delay: 0.5s; }
+        .slide.visible .video-table tbody tr:nth-child(6) { transition-delay: 0.6s; }
+        .slide.visible .video-table tbody tr:nth-child(7) { transition-delay: 0.7s; }
+        .slide.visible .video-table tbody tr:nth-child(8) { transition-delay: 0.8s; }
+        .slide.visible .video-table tbody tr:nth-child(9) { transition-delay: 0.9s; }
+        .slide.visible .video-table tbody tr:nth-child(10) { transition-delay: 1.0s; }
+
+        /* Keywords animate in */
+        .keyword {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.4s var(--ease-out-expo),
+                        transform 0.4s var(--ease-out-expo);
+        }
+
+        .slide.visible .keyword {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .slide.visible .keyword:nth-child(1) { transition-delay: 0.1s; }
+        .slide.visible .keyword:nth-child(2) { transition-delay: 0.15s; }
+        .slide.visible .keyword:nth-child(3) { transition-delay: 0.2s; }
+        .slide.visible .keyword:nth-child(4) { transition-delay: 0.25s; }
+        .slide.visible .keyword:nth-child(5) { transition-delay: 0.3s; }
+        .slide.visible .keyword:nth-child(6) { transition-delay: 0.35s; }
+        .slide.visible .keyword:nth-child(7) { transition-delay: 0.4s; }
+        .slide.visible .keyword:nth-child(8) { transition-delay: 0.45s; }
+        .slide.visible .keyword:nth-child(9) { transition-delay: 0.5s; }
+        .slide.visible .keyword:nth-child(10) { transition-delay: 0.55s; }
+
+        /* ===========================================
+           RESPONSIVE
+           =========================================== */
+        @media (max-width: 768px) {
+            .nav-dots,
+            .keyboard-hint {
+                display: none;
+            }
+
+            .decorative-number {
+                font-size: 4rem;
+            }
+
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .video-table {
+                font-size: 0.875rem;
+            }
+
+            .video-table th,
+            .video-table td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .recommendation-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            .reveal,
+            .reveal-fade,
+            .video-table tbody tr,
+            .keyword {
+                transition: opacity 0.3s ease;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation dots -->
+    <nav class="nav-dots" aria-label="Slide navigation"></nav>
+
+    <!-- Keyboard hint -->
+    <div class="keyboard-hint">Use ← → or scroll to navigate</div>
+
+    <!-- ===========================================
+         SLIDE 1: TITLE
+         =========================================== -->
+    <section class="slide" id="slide-1">
+        <div class="label reveal">Weekly Analysis</div>
+        <h1 class="reveal">YouTube<br>AI/Automation<br>Trends</h1>
+        <p class="subtitle reveal">February 7, 2026</p>
+        <div class="decorative-line reveal"></div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 2: EXECUTIVE SUMMARY
+         =========================================== -->
+    <section class="slide" id="slide-2">
+        <span class="decorative-number">01</span>
+        <div class="label reveal">Executive Summary</div>
+        <h2 class="reveal">At a Glance</h2>
+
+        <div class="stat-grid">
+            <div class="stat-card reveal">
+                <span class="stat-number">50</span>
+                <span class="stat-label">Videos Analyzed</span>
+            </div>
+            <div class="stat-card reveal">
+                <span class="stat-number">5.2M</span>
+                <span class="stat-label">Total Views</span>
+            </div>
+            <div class="stat-card reveal">
+                <span class="stat-number">5.20%</span>
+                <span class="stat-label">Avg Engagement</span>
+            </div>
+            <div class="stat-card reveal">
+                <span class="stat-number">1</span>
+                <span class="stat-label">Viral Video</span>
+            </div>
+        </div>
+
+        <div class="body-text reveal" style="margin-top: 2rem;">
+            <strong>Key Insight:</strong> Top video "4 BEST AI Businesses To Start Before 2026" has <strong>1,184,578 views</strong> with <strong>4.24% engagement</strong>, demonstrating strong audience interest in beginner-friendly AI business opportunities.
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 3: TOP 10 VIDEOS
+         =========================================== -->
+    <section class="slide" id="slide-3">
+        <span class="decorative-number">02</span>
+        <div class="label reveal">Performance Leaders</div>
+        <h2 class="reveal">Top 10 Videos</h2>
+
+        <table class="video-table reveal-fade">
+            <thead>
+                <tr>
+                    <th style="width: 5%">#</th>
+                    <th style="width: 45%">Title</th>
+                    <th style="width: 20%">Channel</th>
+                    <th style="width: 15%">Views</th>
+                    <th style="width: 15%">Engagement</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td class="video-title">4 BEST AI Businesses To Start Before 2026 (For Beginners)</td>
+                    <td class="channel-name">Jordan Welch</td>
+                    <td class="metric-cell">1.18M</td>
+                    <td class="metric-cell">4.24%</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td class="video-title">These 5 Ways to Use AI Will Make You $1M (Anyone Can Start)</td>
+                    <td class="channel-name">Dan Martell</td>
+                    <td class="metric-cell">449K</td>
+                    <td class="metric-cell">3.80%</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td class="video-title">The 6 Most Profitable AI Businesses to Start in 2026</td>
+                    <td class="channel-name">Dan Martell</td>
+                    <td class="metric-cell">419K</td>
+                    <td class="metric-cell">3.63%</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td class="video-title">What I'd Learn Instead of Automation in 2026</td>
+                    <td class="channel-name">Nick Saraev</td>
+                    <td class="metric-cell">371K</td>
+                    <td class="metric-cell">3.83%</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td class="video-title">AI Trends 2026: Quantum, Agentic AI & Smarter Automation</td>
+                    <td class="channel-name">IBM Technology</td>
+                    <td class="metric-cell">329K</td>
+                    <td class="metric-cell">2.83%</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td class="video-title">I Ranked the Best AI Tools to Make Money in 2026</td>
+                    <td class="channel-name">Dan Martell</td>
+                    <td class="metric-cell">267K</td>
+                    <td class="metric-cell">3.88%</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td class="video-title">If I Wanted To Become a Millionaire in 2026, I'd Do This With AI</td>
+                    <td class="channel-name">Liam Ottley</td>
+                    <td class="metric-cell">225K</td>
+                    <td class="metric-cell">4.27%</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td class="video-title">How I'd Make Money with AI in 2026 (if I had to Start Over)</td>
+                    <td class="channel-name">Nate Herk</td>
+                    <td class="metric-cell">175K</td>
+                    <td class="metric-cell">4.35%</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td class="video-title">Top 5 AI Tools for 2026</td>
+                    <td class="channel-name">Dan Martell</td>
+                    <td class="metric-cell">164K</td>
+                    <td class="metric-cell">5.04%</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td class="video-title">How I'd Learn n8n if I had to Start Over in 2026</td>
+                    <td class="channel-name">Nate Herk</td>
+                    <td class="metric-cell">150K</td>
+                    <td class="metric-cell">4.87%</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 4: TRENDING TOPICS
+         =========================================== -->
+    <section class="slide" id="slide-4">
+        <span class="decorative-number">03</span>
+        <div class="label reveal">Content Themes</div>
+        <h2 class="reveal">Trending Keywords</h2>
+        <p class="body-text reveal">Most frequently appearing terms in video titles, sized by frequency</p>
+
+        <div class="keyword-cloud">
+            <div class="keyword keyword-large">2026</div>
+            <div class="keyword keyword-large">automation</div>
+            <div class="keyword keyword-medium">start</div>
+            <div class="keyword keyword-medium">business</div>
+            <div class="keyword keyword-medium">course</div>
+            <div class="keyword keyword-small">build</div>
+            <div class="keyword keyword-small">youtube</div>
+            <div class="keyword keyword-small">best</div>
+            <div class="keyword keyword-small">make</div>
+            <div class="keyword keyword-small">learn</div>
+            <div class="keyword keyword-small">tools</div>
+            <div class="keyword keyword-small">beginners</div>
+            <div class="keyword keyword-small">money</div>
+        </div>
+
+        <div class="body-text reveal" style="margin-top: 2rem;">
+            The dominant theme is <strong>"2026"</strong> (46 mentions), showing strong forward-looking content. <strong>"Automation"</strong> and <strong>"start"</strong> indicate audiences want actionable beginner guides for the upcoming year.
+        </div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 5: KEY INSIGHTS
+         =========================================== -->
+    <section class="slide" id="slide-5">
+        <span class="decorative-number">04</span>
+        <div class="label reveal">Deep Dive</div>
+        <h2 class="reveal">Key Insights</h2>
+
+        <ul class="insight-list">
+            <li class="reveal">
+                <strong>Channel "Dan Martell" dominates</strong> with 7 videos in the top 50, establishing him as a leading voice in AI business content.
+            </li>
+            <li class="reveal">
+                <strong>Optimal video length: 17.3 minutes</strong> — Top performers average this duration, balancing depth with viewer retention.
+            </li>
+            <li class="reveal">
+                <strong>High engagement videos average 37,793 views</strong> — Focus on creating interactive, engagement-driving content rather than viral reach alone.
+            </li>
+            <li class="reveal">
+                <strong>Best publishing pattern: Weekdays</strong> — Friday (11 videos), Monday (8 videos), and Wednesday (7 videos) show the strongest posting activity.
+            </li>
+            <li class="reveal">
+                <strong>Beginner-friendly content wins</strong> — Videos targeting beginners ("For Beginners", "Start Over") consistently rank higher in engagement.
+            </li>
+        </ul>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 6: RECOMMENDATIONS
+         =========================================== -->
+    <section class="slide" id="slide-6">
+        <span class="decorative-number">05</span>
+        <div class="label reveal">Action Plan</div>
+        <h2 class="reveal">Recommendations</h2>
+
+        <div class="recommendation-grid">
+            <div class="recommendation-card reveal">
+                <div class="recommendation-number">01</div>
+                <p class="recommendation-text">
+                    <strong>Focus on 2026-themed content</strong> around "automation" and "start" — these keywords dominate successful videos and signal audience intent.
+                </p>
+            </div>
+            <div class="recommendation-card reveal">
+                <div class="recommendation-number">02</div>
+                <p class="recommendation-text">
+                    <strong>Study Dan Martell's content strategy</strong> — His 7 videos in top 50 demonstrate a winning formula worth analyzing and adapting.
+                </p>
+            </div>
+            <div class="recommendation-card reveal">
+                <div class="recommendation-number">03</div>
+                <p class="recommendation-text">
+                    <strong>Aim for 17-minute video length</strong> — Data shows this duration maximizes both depth and viewer retention for AI/automation content.
+                </p>
+            </div>
+            <div class="recommendation-card reveal">
+                <div class="recommendation-number">04</div>
+                <p class="recommendation-text">
+                    <strong>Create engagement-driving content</strong> — Videos with high engagement average fewer views but stronger community connection and monetization potential.
+                </p>
+            </div>
+            <div class="recommendation-card reveal">
+                <div class="recommendation-number">05</div>
+                <p class="recommendation-text">
+                    <strong>Publish on weekdays for maximum reach</strong> — Friday, Monday, and Wednesday show the strongest audience activity patterns.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /* ===========================================
+           SLIDE PRESENTATION CONTROLLER
+           Handles navigation, animations, and interactions
+           =========================================== */
+
+        class SlidePresentation {
+            constructor() {
+                this.slides = document.querySelectorAll('.slide');
+                this.currentSlide = 0;
+                this.isAnimating = false;
+
+                this.init();
+            }
+
+            init() {
+                // Create navigation dots
+                this.createNavDots();
+
+                // Set first slide as visible
+                this.showSlide(0);
+
+                // Bind event listeners
+                this.bindEvents();
+
+                // Setup intersection observer for scroll-triggered animations
+                this.setupIntersectionObserver();
+            }
+
+            createNavDots() {
+                const navDots = document.querySelector('.nav-dots');
+
+                this.slides.forEach((slide, index) => {
+                    const dot = document.createElement('div');
+                    dot.classList.add('nav-dot');
+                    dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+                    dot.addEventListener('click', () => this.goToSlide(index));
+                    navDots.appendChild(dot);
+                });
+            }
+
+            setupIntersectionObserver() {
+                const options = {
+                    root: null,
+                    threshold: 0.5
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+
+                            // Update current slide index
+                            const index = Array.from(this.slides).indexOf(entry.target);
+                            if (index !== -1) {
+                                this.currentSlide = index;
+                                this.updateNavDots();
+                            }
+                        }
+                    });
+                }, options);
+
+                this.slides.forEach(slide => observer.observe(slide));
+            }
+
+            bindEvents() {
+                // Keyboard navigation
+                document.addEventListener('keydown', (e) => {
+                    if (this.isAnimating) return;
+
+                    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        this.nextSlide();
+                    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        this.prevSlide();
+                    }
+                });
+
+                // Touch/swipe support
+                let touchStartY = 0;
+                let touchEndY = 0;
+
+                document.addEventListener('touchstart', (e) => {
+                    touchStartY = e.changedTouches[0].screenY;
+                });
+
+                document.addEventListener('touchend', (e) => {
+                    touchEndY = e.changedTouches[0].screenY;
+                    this.handleSwipe();
+                });
+
+                this.handleSwipe = () => {
+                    if (touchStartY - touchEndY > 50) {
+                        this.nextSlide();
+                    } else if (touchEndY - touchStartY > 50) {
+                        this.prevSlide();
+                    }
+                };
+
+                // Mouse wheel navigation (throttled)
+                let wheelTimeout;
+                document.addEventListener('wheel', (e) => {
+                    if (this.isAnimating || wheelTimeout) return;
+
+                    wheelTimeout = setTimeout(() => {
+                        wheelTimeout = null;
+                    }, 1000);
+
+                    if (e.deltaY > 0) {
+                        this.nextSlide();
+                    } else if (e.deltaY < 0) {
+                        this.prevSlide();
+                    }
+                }, { passive: true });
+            }
+
+            showSlide(index) {
+                if (index < 0 || index >= this.slides.length) return;
+
+                this.slides[index].scrollIntoView({ behavior: 'smooth' });
+                this.currentSlide = index;
+                this.updateNavDots();
+            }
+
+            nextSlide() {
+                if (this.currentSlide < this.slides.length - 1) {
+                    this.isAnimating = true;
+                    this.showSlide(this.currentSlide + 1);
+                    setTimeout(() => this.isAnimating = false, 1000);
+                }
+            }
+
+            prevSlide() {
+                if (this.currentSlide > 0) {
+                    this.isAnimating = true;
+                    this.showSlide(this.currentSlide - 1);
+                    setTimeout(() => this.isAnimating = false, 1000);
+                }
+            }
+
+            goToSlide(index) {
+                if (index !== this.currentSlide) {
+                    this.isAnimating = true;
+                    this.showSlide(index);
+                    setTimeout(() => this.isAnimating = false, 1000);
+                }
+            }
+
+            updateNavDots() {
+                const dots = document.querySelectorAll('.nav-dot');
+                dots.forEach((dot, index) => {
+                    if (index === this.currentSlide) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        // Initialize presentation
+        new SlidePresentation();
+    </script>
+</body>
+</html>
